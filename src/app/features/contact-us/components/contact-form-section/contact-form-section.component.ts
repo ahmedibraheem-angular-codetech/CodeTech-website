@@ -38,6 +38,21 @@ function requiredIds(control: AbstractControl): ValidationErrors | null {
   return value.length > 0 ? null : { required: true };
 }
 
+function phoneFormat(control: AbstractControl): ValidationErrors | null {
+  const value = String(control.value ?? '').trim();
+  if (!value) {
+    return null;
+  }
+
+  const normalized = normalizePhone(value);
+  const isValid = /^\+?[0-9]{8,15}$/.test(normalized);
+  return isValid ? null : { phoneFormat: true };
+}
+
+function normalizePhone(phone: string): string {
+  return phone.replace(/[\s()-]/g, '');
+}
+
 @Component({
   selector: 'ct-contact-form-section',
   standalone: true,
@@ -70,8 +85,8 @@ export class ContactFormSectionComponent {
   readonly form = this.formBuilder.nonNullable.group({
     name: ['', Validators.required],
     organization: ['', Validators.required],
-    phone: ['', Validators.required],
-    email: ['', Validators.email],
+    phone: ['', [Validators.required, phoneFormat]],
+    email: ['', Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)],
     optionIds: [[] as number[], requiredIds],
     message: [''],
     website: [''],
@@ -157,13 +172,19 @@ export class ContactFormSectionComponent {
 
   serverError(field: FormField): string | null {
     const errors = this.serverErrors();
-    const key = this.apiField(field);
-    if (errors[key]) {
-      return errors[key];
+    const keys = this.apiFields(field);
+    for (const key of keys) {
+      if (errors[key]) {
+        return errors[key];
+      }
+
+      const nestedKey = Object.keys(errors).find((name) => name.startsWith(`${key}.`));
+      if (nestedKey) {
+        return errors[nestedKey];
+      }
     }
 
-    const nestedKey = Object.keys(errors).find((name) => name.startsWith(`${key}.`));
-    return nestedKey ? errors[nestedKey] : null;
+    return null;
   }
 
   toggleOptions(): void {
@@ -205,7 +226,7 @@ export class ContactFormSectionComponent {
     const common = {
       name: value.name.trim(),
       organization: value.organization.trim(),
-      phone: value.phone.trim(),
+      phone: normalizePhone(value.phone.trim()),
       email: value.email.trim() || null,
       message: value.message.trim() || null,
       website: value.website,
@@ -314,12 +335,30 @@ export class ContactFormSectionComponent {
     this.changeDetector.markForCheck();
   }
 
-  private apiField(field: FormField): string {
-    if (field === 'optionIds') {
-      return this.intent() === 'project' ? 'service_ids' : 'product_ids';
+  phoneErrorMessage(): string {
+    const serverMessage = this.serverError('phone');
+    if (serverMessage) {
+      return serverMessage;
     }
 
-    return field;
+    const control = this.form.controls.phone;
+    if (control.hasError('phoneFormat')) {
+      return 'contactUs.form.phoneInvalid';
+    }
+
+    return 'contactUs.form.error';
+  }
+
+  private apiFields(field: FormField): string[] {
+    if (field === 'optionIds') {
+      return this.intent() === 'project' ? ['service_ids'] : ['product_ids'];
+    }
+
+    if (field === 'phone') {
+      return ['phone', 'phone_number', 'mobile', 'mobile_number'];
+    }
+
+    return [field];
   }
 
   private syncPageScroll(locked: boolean): void {

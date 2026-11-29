@@ -132,7 +132,7 @@ export class MobileNavigationComponent {
   );
 
   isNavActive(link: NavLinkItem): boolean {
-    const path = this.currentUrl().split('?')[0] ?? '';
+    const path = this.currentUrl().split('?')[0]?.split('#')[0] ?? '';
     if (link.route === '/') {
       return path === '/' || path === '';
     }

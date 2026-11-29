@@ -8,7 +8,7 @@
       <div class="row gy-4">
         <div class="col-md-4">
           <div class="ct-footer-brand">
-            <a routerLink="/" class="ct-footer-logo">
+            <a routerLink="/" class="ct-footer-logo" (click)="onInternalLinkClick($event, '/')">
               <img
                 class="ct-footer-logo-img"
                 [src]="logoUrl"
@@ -65,7 +65,7 @@
           <ul class="ct-footer-links">
             @for (link of quickLinks; track link.id) {
               <li>
-                <a class="ct-footer-link" [routerLink]="link.route">
+                <a class="ct-footer-link" [routerLink]="link.route" (click)="onInternalLinkClick($event, link.route)">
                   <img
                     class="ct-footer-link-icon"
                     src="/assets/icons/footer/link-arrow.svg"
@@ -86,7 +86,7 @@
           <ul class="ct-footer-links">
             @for (link of serviceLinks(); track link.id) {
               <li>
-                <a class="ct-footer-link" [routerLink]="link.route">
+                <a class="ct-footer-link" [routerLink]="link.route" (click)="onInternalLinkClick($event, link.route)">
                   <img
                     class="ct-footer-link-icon"
                     src="/assets/icons/footer/link-arrow.svg"
@@ -107,7 +107,7 @@
           <ul class="ct-footer-links">
             @for (link of productLinks(); track link.id) {
               <li>
-                <a class="ct-footer-link" [routerLink]="link.route">
+                <a class="ct-footer-link" [routerLink]="link.route" (click)="onInternalLinkClick($event, link.route)">
                   <img
                     class="ct-footer-link-icon"
                     src="/assets/icons/footer/link-arrow.svg"
@@ -133,7 +133,7 @@
           <ul class="ct-footer-legal">
             @for (link of legalLinks; track link.id) {
               <li>
-                <a class="ct-footer-legal-link" [routerLink]="link.route">
+                <a class="ct-footer-legal-link" [routerLink]="link.route" (click)="onInternalLinkClick($event, link.route)">
                   {{ link.labelKey | translate }}
                 </a>
               </li>

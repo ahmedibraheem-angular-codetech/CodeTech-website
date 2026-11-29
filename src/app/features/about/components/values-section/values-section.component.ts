@@ -103,9 +103,9 @@ export class AboutValuesSectionComponent {
         pauseOnMouseEnter: true,
       } as import('swiper/types').AutoplayOptions,
       coverflowEffect: {
-        rotate: 28,
-        stretch: -10,
-        depth: 140,
+        rotate: 10,
+        stretch: 10,
+        depth: 200,
         modifier: 1,
         slideShadows: false,
       },

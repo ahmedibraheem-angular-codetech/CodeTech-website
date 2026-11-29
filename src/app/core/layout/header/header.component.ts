@@ -210,7 +210,7 @@ export class HeaderComponent {
 
   /** Parent stays active for listing and child detail routes (e.g. /services/:slug). */
   isNavActive(link: NavLinkItem): boolean {
-    const path = this.currentUrl().split('?')[0] ?? '';
+    const path = this.currentUrl().split('?')[0]?.split('#')[0] ?? '';
     if (link.route === '/') {
       return path === '/' || path === '';
     }

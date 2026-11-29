@@ -82,7 +82,9 @@
   @include section-heading-title;
   margin: 0;
   padding-bottom: 0;
-  font-size: 64px;
+  font-size: clamp(28px, 4.2vw, 64px);
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 .contact-option-description {
@@ -115,5 +117,9 @@
 
   .contact-option-copy {
     align-items: center;
+  }
+
+  .contact-option-title {
+    font-size: clamp(24px, 8vw, 32px);
   }
 }

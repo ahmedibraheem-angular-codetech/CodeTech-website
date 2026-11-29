@@ -37,7 +37,9 @@
 .contact-channels-title {
   margin: 0 0 var(--space-sm);
   padding-bottom: 0;
-  font-size: 64px;
+  font-size: clamp(28px, 4.2vw, 64px);
+  line-height: 1.15;
+  text-wrap: balance;
   color: var(--color-primary);
 }
 
@@ -132,6 +134,10 @@
 }
 
 @include below(767.98px) {
+  .contact-channels-title {
+    font-size: clamp(24px, 8vw, 32px);
+  }
+
   .contact-channel-card {
     min-height: 0;
     gap: var(--space-lg);

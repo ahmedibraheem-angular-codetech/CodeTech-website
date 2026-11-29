@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LayoutData } from '../models/layout.model';
@@ -45,6 +46,8 @@ const SOCIAL_ICON_MAP: Record<string, { icon: string; labelKey: string }> = {
 })
 export class FooterComponent {
   private readonly router = inject(Router);
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   readonly layout = input<LayoutData | null>(null);
 
@@ -124,6 +127,77 @@ export class FooterComponent {
   );
 
   onCtaClick(): void {
+    const path = this.currentPath();
+    if (/^\/(ar|en)\/contact-us\/?$/.test(path) || /^\/contact-us\/?$/.test(path)) {
+      this.scrollToContactForm();
+      return;
+    }
+
     void this.router.navigateByUrl('/contact-us#contact-form');
+  }
+
+  onInternalLinkClick(event: MouseEvent, route: string): void {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const sameRoute = this.isSameRoute(route);
+    if (sameRoute) {
+      this.scrollToTop();
+      return;
+    }
+
+    void this.router.navigateByUrl(route).then(() => this.scrollToTop());
+  }
+
+  private scrollToContactForm(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
+    const form =
+      this.document.getElementById('contact-project-form') ??
+      this.document.querySelector<HTMLElement>('.contact-form-section');
+
+    if (!form) {
+      void this.router.navigateByUrl('/contact-us#contact-form');
+      return;
+    }
+
+    const view = this.document.defaultView;
+    if (!view) {
+      return;
+    }
+
+    const headerHeight = this.document.querySelector('ct-header')?.getBoundingClientRect().height ?? 0;
+    const top = form.getBoundingClientRect().top + view.scrollY - headerHeight - 16;
+    const reduceMotion = view.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    view.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  private scrollToTop(): void {
+    if (!this.isBrowser) {
+      return;
+    }
+
+    this.document.defaultView?.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }
+
+  private isSameRoute(route: string): boolean {
+    const normalizedCurrent = this.currentPath().replace(/\/+$/, '') || '/';
+    const normalizedRoute = route.replace(/\/+$/, '') || '/';
+    return normalizedCurrent === normalizedRoute;
+  }
+
+  private currentPath(): string {
+    const viewPath = this.document.defaultView?.location.pathname;
+    if (viewPath && viewPath.length > 0) {
+      return viewPath;
+    }
+
+    const routerPath = this.router.url.split('?')[0]?.split('#')[0] ?? '/';
+    return routerPath.startsWith('/') ? routerPath : `/${routerPath}`;
   }
 }

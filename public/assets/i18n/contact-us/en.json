@@ -74,6 +74,7 @@
       "organizationPlaceholder": "Enter your company or organization",
       "phone": "Mobile number",
       "phonePlaceholder": "Enter your mobile number with the country code",
+      "phoneInvalid": "Enter a valid mobile number, including country code.",
       "email": "Email (optional)",
       "emailPlaceholder": "Enter your email",
       "service": "Requested service",

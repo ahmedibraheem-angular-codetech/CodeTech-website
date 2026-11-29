@@ -28,6 +28,7 @@ export class FaqTabsSectionComponent {
 
   readonly activeTab = signal<number | null>(null);
   readonly openItem = signal<number | null>(null);
+  readonly didInteractWithAccordion = signal(false);
 
   readonly selected = computed((): FaqCategory | undefined => {
     const categories = this.categories();
@@ -39,6 +40,9 @@ export class FaqTabsSectionComponent {
     const openItem = this.openItem();
     if (openItem != null && selected?.faqs.some((item) => item.id === openItem)) {
       return openItem;
+    }
+    if (this.didInteractWithAccordion()) {
+      return null;
     }
     return selected?.faqs.at(-1)?.id ?? null;
   });
@@ -57,9 +61,11 @@ export class FaqTabsSectionComponent {
     }
     this.activeTab.set(id);
     this.openItem.set(null);
+    this.didInteractWithAccordion.set(false);
   }
 
   toggle(id: number): void {
+    this.didInteractWithAccordion.set(true);
     this.openItem.set(this.accordionValue() === id ? null : id);
   }
 

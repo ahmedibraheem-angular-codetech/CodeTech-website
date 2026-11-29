@@ -61,41 +61,39 @@
           </div>
         }
 
-        @if (totalPages() > 1) {
-          <nav class="all-articles-pagination" [attr.aria-label]="'blog.pagination.label' | translate">
+        <nav class="all-articles-pagination" [attr.aria-label]="'blog.pagination.label' | translate">
+          <button
+            type="button"
+            class="all-articles-page"
+            [disabled]="currentPage() === 1"
+            [attr.aria-label]="'blog.pagination.previous' | translate"
+            (click)="goTo(currentPage() - 1)"
+          >
+            <span class="all-articles-page-icon all-articles-page-icon-prev" aria-hidden="true"></span>
+          </button>
+
+          @for (page of pages(); track page) {
             <button
               type="button"
               class="all-articles-page"
-              [disabled]="currentPage() === 1"
-              [attr.aria-label]="'blog.pagination.previous' | translate"
-              (click)="goTo(currentPage() - 1)"
+              [class.is-active]="page === currentPage()"
+              [attr.aria-current]="page === currentPage() ? 'page' : null"
+              (click)="goTo(page)"
             >
-              <span class="all-articles-page-icon all-articles-page-icon-prev" aria-hidden="true"></span>
+              {{ page }}
             </button>
+          }
 
-            @for (page of pages(); track page) {
-              <button
-                type="button"
-                class="all-articles-page"
-                [class.is-active]="page === currentPage()"
-                [attr.aria-current]="page === currentPage() ? 'page' : null"
-                (click)="goTo(page)"
-              >
-                {{ page }}
-              </button>
-            }
-
-            <button
-              type="button"
-              class="all-articles-page"
-              [disabled]="currentPage() === totalPages()"
-              [attr.aria-label]="'blog.pagination.next' | translate"
-              (click)="goTo(currentPage() + 1)"
-            >
-              <span class="all-articles-page-icon all-articles-page-icon-next" aria-hidden="true"></span>
-            </button>
-          </nav>
-        }
+          <button
+            type="button"
+            class="all-articles-page"
+            [disabled]="currentPage() === totalPages()"
+            [attr.aria-label]="'blog.pagination.next' | translate"
+            (click)="goTo(currentPage() + 1)"
+          >
+            <span class="all-articles-page-icon all-articles-page-icon-next" aria-hidden="true"></span>
+          </button>
+        </nav>
       </div>
     </div>
   </div>

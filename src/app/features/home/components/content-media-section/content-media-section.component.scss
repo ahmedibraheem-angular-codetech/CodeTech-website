@@ -1,7 +1,11 @@
 @use '../../../../../styles/abstracts/mixin' as *;
 
+:host {
+  display: block;
+}
+
 .content-media-section {
-  padding-bottom: var(--space-section);
+  padding: var(--space-section) 0 0 0;
 }
 
 .content-media-card {

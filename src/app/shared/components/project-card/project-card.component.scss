@@ -24,8 +24,6 @@
 
 .project-card-image {
   @include media-cover-block;
-  filter: grayscale(1);
-  transition: filter 0.4s ease;
 }
 
 .project-card-flag {
@@ -139,9 +137,6 @@
 .project-card:hover,
 .project-card:focus-within,
 :host(.is-active) .project-card {
-  .project-card-image {
-    filter: none;
-  }
   .project-card-flag {
     opacity: 1;
     transform: none;
@@ -166,7 +161,6 @@
   .project-card-flag,
   .project-card-body,
   .project-card-name,
-  .project-card-image
   .project-card-description,
   .project-card-tool {
     transition: none;

@@ -67,6 +67,15 @@
     .ct-info-card-description {
       color: var(--color-white);
     }
+
+    .ct-info-card-description {
+      max-height: 12rem;
+      -webkit-line-clamp: 20;
+      transition:
+        color 0.3s ease,
+        max-height 0.4s ease,
+        -webkit-line-clamp 0s;
+    }
   }
 
   &:hover:dir(ltr) {
@@ -117,9 +126,17 @@
 
 .ct-info-card-description {
   @include body-tiny;
+  display: -webkit-box;
   margin: 0;
+  max-height: 40px;
+  overflow: hidden;
   color: var(--color-text-tertiary);
-  transition: color 0.3s ease;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  transition:
+    color 0.3s ease,
+    max-height 0.4s ease,
+    -webkit-line-clamp 0s ease 0.4s;
 }
 
 @include below(767.98px) {

@@ -10,108 +10,110 @@
   <ct-page-error-state (retry)="retry()" />
 }
 
-@if (page(); as home) {
-  @if (home.partners.length) {
-    <ct-clients-section
-      [logos]="home.partners"
-      [label]="'home.clients.brand' | translate"
-      [title]="'home.clients.title' | translate"
+<div class="home-stack">
+  @if (page(); as home) {
+    @if (home.partners.length) {
+      <ct-clients-section
+        [logos]="home.partners"
+        [label]="'home.clients.brand' | translate"
+        [title]="'home.clients.title' | translate"
+      />
+    }
+
+    @if (home.intro_video.is_visible) {
+      <ct-video-section [videoUrl]="home.intro_video.video?.url ?? ''" />
+    }
+
+    @if (home.vision_2030; as vision) {
+      <ct-content-media-section
+        [data]="{
+          id: 'home-vision',
+          label: ('home.vision.label' | translate),
+          title: vision.title,
+          description: vision.description,
+          items: vision.points,
+          image: vision.image
+        }"
+      />
+    }
+
+    @if (home.about; as about) {
+      <ct-content-media-section
+        [data]="{
+          id: 'home-about',
+          label: ('home.about.label' | translate),
+          title: about.title,
+          description: about.description,
+          items: about.points,
+          image: about.image
+        }"
+        [showButton]="true"
+        [buttonLabel]="'home.aboutCta' | translate"
+        (ctaClick)="goAbout()"
+      />
+    }
+  }
+
+  @if (status() === 'loading' || (page()?.services?.length ?? 0) > 0) {
+    <ct-services-section
+      [showBackground]="true"
+      [loading]="status() === 'loading'"
+      [label]="'home.services.label' | translate"
+      [title]="'home.services.title' | translate"
+      [services]="page()?.services ?? []"
     />
   }
 
-  @if (home.intro_video.is_visible) {
-    <ct-video-section [videoUrl]="home.intro_video.video?.url ?? ''" />
+  @if (page(); as home) {
+    @if (home.products.length) {
+      <ct-products-section
+        [label]="'home.products.label' | translate"
+        [title]="'home.products.title' | translate"
+        [products]="home.products"
+      />
+    }
   }
 
-  @if (home.vision_2030; as vision) {
-    <ct-content-media-section
-      [data]="{
-        id: 'home-vision',
-        label: ('home.vision.label' | translate),
-        title: vision.title,
-        description: vision.description,
-        items: vision.points,
-        image: vision.image
-      }"
-    />
-  }
-
-  @if (home.about; as about) {
-    <ct-content-media-section
-      [data]="{
-        id: 'home-about',
-        label: ('home.about.label' | translate),
-        title: about.title,
-        description: about.description,
-        items: about.points,
-        image: about.image
-      }"
-      [showButton]="true"
-      [buttonLabel]="'home.aboutCta' | translate"
-      (ctaClick)="goAbout()"
-    />
-  }
-}
-
-@if (status() === 'loading' || (page()?.services?.length ?? 0) > 0) {
-  <ct-services-section
-    [showBackground]="true"
-    [loading]="status() === 'loading'"
-    [label]="'home.services.label' | translate"
-    [title]="'home.services.title' | translate"
-    [services]="page()?.services ?? []"
+  <ct-journey-section
+    [label]="'home.journey.label' | translate"
+    [title]="'home.journey.title' | translate"
+    [cards]="journeyCards"
   />
-}
 
-@if (page(); as home) {
-  @if (home.products.length) {
-    <ct-products-section
-      [label]="'home.products.label' | translate"
-      [title]="'home.products.title' | translate"
-      [products]="home.products"
-    />
-  }
-}
-
-<ct-journey-section
-  [label]="'home.journey.label' | translate"
-  [title]="'home.journey.title' | translate"
-  [cards]="journeyCards"
-/>
-
-<ct-features-section
-  [label]="'home.features.label' | translate"
-  [title]="'home.features.title' | translate"
-  [features]="featureItems"
-  [translateKeys]="true"
-/>
-
-@if (status() === 'loading' || (page()?.projects?.length ?? 0) > 0) {
-  <ct-projects-section
-    [loading]="status() === 'loading'"
-    [label]="'home.projects.label' | translate"
-    [title]="'home.projects.title' | translate"
-    [projects]="page()?.projects ?? []"
+  <ct-features-section
+    [label]="'home.features.label' | translate"
+    [title]="'home.features.title' | translate"
+    [features]="featureItems"
+    [translateKeys]="true"
   />
-}
 
-@if (page(); as home) {
-  @if (home.testimonials.length) {
-    <ct-testimonials-section
-      [label]="'home.testimonials.label' | translate"
-      [title]="'home.testimonials.title' | translate"
-      [testimonials]="home.testimonials"
+  @if (status() === 'loading' || (page()?.projects?.length ?? 0) > 0) {
+    <ct-projects-section
+      [loading]="status() === 'loading'"
+      [label]="'home.projects.label' | translate"
+      [title]="'home.projects.title' | translate"
+      [projects]="page()?.projects ?? []"
     />
   }
 
-  @if (home.faqs.length) {
-    <ct-faq-section
-      [label]="'home.faq.label' | translate"
-      [title]="'home.faq.title' | translate"
-      [items]="home.faqs"
-      [linkLabel]="'common.viewAllFaq' | translate"
-      linkRoute="/faq"
-      [value]="home.faqs[0]?.id ?? null"
-    />
+  @if (page(); as home) {
+    @if (home.testimonials.length) {
+      <ct-testimonials-section
+        [label]="'home.testimonials.label' | translate"
+        [title]="'home.testimonials.title' | translate"
+        [testimonials]="home.testimonials"
+      />
+    }
+
+    @if (home.faqs.length) {
+      <ct-faq-section
+        [label]="'home.faq.label' | translate"
+        [title]="'home.faq.title' | translate"
+        [items]="home.faqs"
+        [linkLabel]="'common.viewAllFaq' | translate"
+        linkRoute="/faq"
+        [value]="home.faqs[0]?.id ?? null"
+      />
+    }
   }
-}
+</div>

@@ -17,13 +17,17 @@
   padding-bottom: 0;
 }
 
+.products-panel .row > [class*='col-'] {
+  display: flex;
+}
+
 .product-card {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  height: 100%;
+  width: 100%;
   overflow: hidden;
   border-radius: var(--border-radius);
-  padding: var(--space-sm);
   background-color: var(--color-white);
   transition:
     background-color 0.3s ease,
@@ -33,18 +37,9 @@
     background-color: var(--color-primary);
     box-shadow: 0 16px 40px color-mix(in srgb, var(--color-primary) 18%, transparent);
 
-    .product-card-image {
-      filter: none;
-    }
-
     .product-card-title,
     .product-card-description {
       color: var(--color-white);
-    }
-
-    ::ng-deep .ct-button {
-      --ct-btn-bg: var(--color-brand);
-      --ct-btn-color: var(--color-white);
     }
   }
 }
@@ -52,13 +47,11 @@
 .product-card-media {
   overflow: hidden;
   border-radius: var(--border-radius) var(--border-radius) 0 0;
-  aspect-ratio: 16 / 10;
 }
 
 .product-card-image {
   @include media-cover-block;
-  filter: grayscale(1);
-  transition: filter 0.3s ease;
+  aspect-ratio: 16 / 10;
 }
 
 .product-card-body {
@@ -67,14 +60,16 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-sm);
-  padding: var(--space-sm);
   text-align: center;
+  padding-block: var(--space-sm);
 }
 
 .product-card-title {
-  margin: 0;
-  font-size: 1.125rem;
-  font-weight: 500;
+  @include line-clamp(2);
+  width: 100%;
+  min-height: calc(1.5em * 2);
+  font-size: 24px;
+  font-weight: 700;
   line-height: 1.5;
   color: var(--color-primary);
   transition: color 0.3s ease;
@@ -82,8 +77,9 @@
 
 .product-card-description {
   @include body-tiny;
-  margin: 0;
+  @include line-clamp(2);
   width: 100%;
+  min-height: calc(20px * 2);
   color: var(--color-text-secondary);
   transition: color 0.3s ease;
 }
@@ -92,6 +88,11 @@
   display: block;
   width: 100%;
   margin-block-start: auto;
+}
+
+.product-card-cta-link:hover ::ng-deep .ct-button {
+  --ct-btn-bg: var(--color-brand);
+  --ct-btn-color: var(--color-white);
 }
 
 .product-card-cta {
@@ -105,11 +106,7 @@
   }
 
   .product-card-body {
-    padding: var(--space-md);
-  }
-
-  .product-card-title {
-    line-height: 30px;
+    padding: 12px;
   }
 }
 
@@ -124,21 +121,11 @@
     margin-bottom: var(--space-sm);
   }
 
-  .product-card-media {
+  .product-card-image {
     aspect-ratio: 16 / 11;
-  }
-
-  .product-card-title {
-    font-size: 1.25rem;
   }
 
   .product-card-body {
     gap: 0.75rem;
-  }
-}
-
-@include below(575.98px) {
-  .product-card-title {
-    font-size: 1.375rem;
   }
 }

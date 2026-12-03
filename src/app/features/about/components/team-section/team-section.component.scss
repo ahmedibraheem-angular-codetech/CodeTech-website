@@ -87,10 +87,7 @@
   max-height: 20rem;
   object-fit: contain;
   object-position: bottom center;
-  filter: grayscale(1);
-  transition:
-    filter 0.35s ease,
-    transform 0.4s ease;
+  transition: transform 0.4s ease;
 }
 
 .team-card:hover {
@@ -112,7 +109,6 @@
 }
 
 .team-card:hover .team-card-image {
-  filter: grayscale(0);
   transform: scale(1.03);
 }
 

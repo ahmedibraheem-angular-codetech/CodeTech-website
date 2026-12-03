@@ -252,15 +252,40 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1.5px solid color-mix(in srgb, var(--color-text-tertiary) 45%, transparent);
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
-  color: var(--color-text-tertiary);
+  background-color: var(--color-background);
+  color: #c2c2c2;
   transition:
     background-color 0.3s ease,
-    border-color 0.3s ease,
     color 0.3s ease;
+}
+
+@mixin faq-toggle-icon {
+  content: '+';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid #8c8c8c;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 0.6;
+  transition: border-color 0.3s ease;
+}
+
+@mixin faq-toggle-open {
+  background-color: var(--color-primary);
+  color: color-mix(in srgb, var(--color-white) 45%, var(--color-primary));
+}
+
+@mixin faq-toggle-open-icon {
+  content: '−';
+  border-color: var(--color-white);
 }
 
 @mixin faq-body {

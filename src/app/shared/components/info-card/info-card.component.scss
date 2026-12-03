@@ -59,8 +59,13 @@
     }
 
     .ct-info-card-icon-wrap {
+      // background-color: color-mix(in srgb, var(--color-white) 18%, transparent);
       background-color: var(--color-primary);
       box-shadow: -12px 18px 0 color-mix(in srgb, var(--color-primary) 35%, transparent);
+    }
+
+    .ct-info-card-icon {
+      filter: brightness(0) invert(1);
     }
 
     .ct-info-card-title,
@@ -105,6 +110,7 @@
   width: 24px;
   height: 24px;
   object-fit: contain;
+  transition: filter 0.3s ease;
 }
 
 .ct-info-card-body {

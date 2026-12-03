@@ -17,31 +17,31 @@
       "steps": {
         "analysis": {
           "title": "Needs Analysis",
-          "description": "Initial requirements document and a clear scope"
+          "description": "Approved requirements and project scope document."
         },
         "planning": {
           "title": "Planning",
-          "description": "An agreed work plan and delivery milestones"
+          "description": "Approved execution plan and timeline."
         },
         "design": {
           "title": "Design",
-          "description": "Approved designs and prototypes ready for build."
+          "description": "Approved designs and prototypes."
         },
         "development": {
           "title": "Development",
-          "description": "Releases ready for review and testing"
+          "description": "Software releases ready for testing."
         },
         "testing": {
           "title": "Testing",
-          "description": "Test results and closure of agreed feedback"
+          "description": "Approved test results and quality reports."
         },
         "launch": {
           "title": "Launch",
-          "description": "A ready-to-use solution with agreed handover documents."
+          "description": "System ready for operation and approved delivery documents."
         },
         "support": {
-          "title": "Support & Growth",
-          "description": "Ongoing operation and a continuous improvement plan as needed"
+          "title": "Support & Continuous Development",
+          "description": "Support reports and continuous improvement plans."
         }
       }
     },

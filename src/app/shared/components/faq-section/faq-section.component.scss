@@ -96,20 +96,15 @@
 }
 
 .faq-toggle::before {
-  content: '+';
-  font-size: 1.25rem;
-  font-weight: 400;
-  line-height: 0.6;
+  @include faq-toggle-icon;
 }
 
 .faq-toggle--open {
-  border-color: var(--color-primary);
-  background-color: var(--color-primary);
-  color: var(--color-white);
+  @include faq-toggle-open;
 }
 
 .faq-toggle--open::before {
-  content: '−';
+  @include faq-toggle-open-icon;
 }
 
 .faq-item-open {

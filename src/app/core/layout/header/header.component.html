@@ -4,7 +4,7 @@
   (mouseleave)="scheduleClose()"
 >
   <div class="ct-header-bar">
-    <a routerLink="/" class="ct-header-logo" (click)="closeMega(); closeLangMenu()">
+    <a routerLink="/" class="ct-header-logo" (click)="closeMega()">
       <img
         [src]="logoUrl"
         [alt]="'header.logoAlt' | translate"
@@ -39,7 +39,7 @@
                 [attr.aria-expanded]="openMega() === link.mega"
                 [attr.aria-haspopup]="true"
                 (mouseenter)="openMegaOnHover(link.mega)"
-                (click)="closeMega(); closeLangMenu()"
+                (click)="closeMega()"
               >
                 <span class="ct-header-nav-label">{{ link.labelKey | translate }}</span>
                 <span class="ct-header-nav-icon" aria-hidden="true"></span>
@@ -51,7 +51,7 @@
                 [routerLink]="link.route"
                 [attr.aria-current]="isNavActive(link) ? 'page' : null"
                 (mouseenter)="closeMega()"
-                (click)="closeMega(); closeLangMenu()"
+                (click)="closeMega()"
               >
                 <span class="ct-header-nav-label">{{ link.labelKey | translate }}</span>
               </a>
@@ -62,58 +62,22 @@
     </nav>
 
     <div class="ct-header-actions">
-      <div class="ct-header-lang" [class.is-open]="isLangOpen()">
-        <button
-          type="button"
-          class="ct-header-lang-trigger"
-          [attr.aria-expanded]="isLangOpen()"
-          [attr.aria-haspopup]="true"
-          (click)="toggleLangMenu($event)"
-        >
-          <img
-            class="ct-header-flag"
-            [src]="currentLangOption().flagSrc"
-            alt=""
-            width="22"
-            height="22"
-            aria-hidden="true"
-          />
-          <span>{{ currentLangOption().labelKey | translate }}</span>
-          <img
-            class="ct-header-lang-chevron"
-            src="/assets/icons/chevron-down.svg"
-            alt=""
-            width="16"
-            height="16"
-            aria-hidden="true"
-          />
-        </button>
-
-        @if (isLangOpen()) {
-          <ul class="ct-header-lang-menu" role="listbox">
-            @for (option of langOptions; track option.code) {
-              <li role="option" [attr.aria-selected]="currentLang() === option.code">
-                <button
-                  type="button"
-                  class="ct-header-lang-option"
-                  [class.is-active]="currentLang() === option.code"
-                  (click)="selectLang(option.code, $event)"
-                >
-                  <img
-                    class="ct-header-flag"
-                    [src]="option.flagSrc"
-                    alt=""
-                    width="22"
-                    height="22"
-                    aria-hidden="true"
-                  />
-                  <span>{{ option.labelKey | translate }}</span>
-                </button>
-              </li>
-            }
-          </ul>
-        }
-      </div>
+      <button
+        type="button"
+        class="ct-header-lang-trigger"
+        [attr.aria-label]="nextLangOption().labelKey | translate"
+        (click)="switchLang($event)"
+      >
+        <img
+          class="ct-header-flag"
+          [src]="nextLangOption().flagSrc"
+          alt=""
+          width="22"
+          height="22"
+          aria-hidden="true"
+        />
+        <span>{{ nextLangOption().labelKey | translate }}</span>
+      </button>
 
       <ct-button
         class="ct-header-cta ct-spread-fit"

@@ -80,7 +80,6 @@ export class HeaderComponent {
 
   readonly navLinks = HEADER_NAV_LINKS;
   readonly openMega = signal<MegaMenuId | null>(null);
-  readonly isLangOpen = signal(false);
   readonly isMobileNavOpen = signal(false);
   readonly navMarkersVisible = signal(false);
 
@@ -107,10 +106,11 @@ export class HeaderComponent {
   ] as const;
 
   readonly currentLang = this.languageService.currentLang;
-  readonly currentLangOption = computed(
+  /** The language the trigger switches to (the opposite of the active one). */
+  readonly nextLangOption = computed(
     () =>
-      this.langOptions.find((option) => option.code === this.currentLang()) ??
-      this.langOptions[0]
+      this.langOptions.find((option) => option.code !== this.currentLang()) ??
+      this.langOptions[1]
   );
 
   readonly isServicesOpen = computed(() => this.openMega() === 'services');
@@ -219,7 +219,6 @@ export class HeaderComponent {
 
   openMegaOnHover(id: MegaMenuId): void {
     this.clearCloseTimer();
-    this.isLangOpen.set(false);
     this.openMega.set(id);
   }
 
@@ -239,27 +238,15 @@ export class HeaderComponent {
     this.clearCloseTimer();
   }
 
-  toggleLangMenu(event: Event): void {
+  switchLang(event: Event): void {
     event.preventDefault();
     event.stopPropagation();
     this.closeMega();
-    this.isLangOpen.update((open) => !open);
-  }
-
-  closeLangMenu(): void {
-    this.isLangOpen.set(false);
-  }
-
-  selectLang(lang: AppLanguage, event: Event): void {
-    event.preventDefault();
-    event.stopPropagation();
-    this.languageService.changeLang(lang);
-    this.closeLangMenu();
+    this.languageService.changeLang(this.nextLangOption().code);
   }
 
   onCtaClick(): void {
     this.closeMega();
-    this.closeLangMenu();
     this.closeMobileNav();
     void this.router.navigateByUrl('/contact-us#contact-form');
   }
@@ -268,7 +255,6 @@ export class HeaderComponent {
     event?.preventDefault();
     event?.stopPropagation();
     this.closeMega();
-    this.closeLangMenu();
     this.isMobileNavOpen.update((open) => !open);
   }
 
@@ -278,21 +264,19 @@ export class HeaderComponent {
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
-    if (!this.openMega() && !this.isLangOpen()) {
+    if (!this.openMega()) {
       return;
     }
 
     const target = event.target as Node | null;
     if (target && !this.host.nativeElement.contains(target)) {
       this.closeMega();
-      this.closeLangMenu();
     }
   }
 
   @HostListener('document:keydown.escape')
   onEscape(): void {
     this.closeMega();
-    this.closeLangMenu();
     this.closeMobileNav();
   }
 

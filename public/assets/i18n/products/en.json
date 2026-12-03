@@ -11,7 +11,8 @@
     "list": {
       "label": "Our Journey",
       "title": "CodeTech Products",
-      "explore": "Explore product"
+      "explore": "Explore product",
+      "empty": "No products available at the moment"
     },
     "why": {
       "label": "Our Advantages",

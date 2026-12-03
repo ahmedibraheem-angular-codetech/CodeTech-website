@@ -47,17 +47,17 @@
   height: 100%;
 }
 
-.product-reasons ::ng-deep .ct-info-card {
+.product-reasons ::ng-deep .ct-info-card:not(:hover) {
   background-color: color-mix(in srgb, var(--color-primary-light) 55%, var(--color-brand));
   border-color: transparent;
 }
 
-.product-reasons ::ng-deep .ct-info-card-icon-wrap {
+.product-reasons ::ng-deep .ct-info-card:not(:hover) .ct-info-card-icon-wrap {
   background-color: color-mix(in srgb, var(--color-white) 14%, transparent);
 }
 
-.product-reasons ::ng-deep .ct-info-card-icon {
-  background-color: var(--color-white);
+.product-reasons ::ng-deep .ct-info-card:not(:hover) .ct-info-card-icon {
+  filter: brightness(0) invert(1);
 }
 
 .product-reasons ::ng-deep .ct-info-card-title {
@@ -66,25 +66,6 @@
 
 .product-reasons ::ng-deep .ct-info-card-description {
   color: color-mix(in srgb, var(--color-white) 78%, transparent);
-}
-
-.product-reasons ::ng-deep .ct-info-card:hover {
-  background-color: var(--color-brand);
-  border-color: var(--color-white);
-}
-
-.product-reasons ::ng-deep .ct-info-card:hover .ct-info-card-icon-wrap {
-  background-color: var(--color-primary);
-}
-
-.product-reasons ::ng-deep .ct-info-card:hover .ct-info-card-icon,
-.product-reasons ::ng-deep .ct-info-card:hover .ct-info-card-title,
-.product-reasons ::ng-deep .ct-info-card:hover .ct-info-card-description {
-  color: var(--color-white);
-}
-
-.product-reasons ::ng-deep .ct-info-card:hover .ct-info-card-icon {
-  background-color: var(--color-white);
 }
 
 @include below(767.98px) {

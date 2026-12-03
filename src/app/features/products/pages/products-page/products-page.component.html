@@ -26,7 +26,12 @@
       [exploreLabel]="'products.list.explore' | translate"
       [products]="products.products"
     />
+  } @else {
+    <section id="product-list" class="container py-5 d-flex align-items-center justify-content-center" style="min-height: 50vh">
+      <p class="m-0 text-center text-secondary">{{ 'products.list.empty' | translate }}</p>
+    </section>
   }
+
 
   @if (products.sections.why_visible && products.features.length) {
     <ct-product-reasons-section

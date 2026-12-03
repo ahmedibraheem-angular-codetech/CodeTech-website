@@ -28,6 +28,7 @@
   width: 100%;
   overflow: hidden;
   border-radius: var(--border-radius);
+  padding: 12px;
   background-color: var(--color-white);
   transition:
     background-color 0.3s ease,
@@ -52,6 +53,7 @@
 .product-card-image {
   @include media-cover-block;
   aspect-ratio: 16 / 10;
+  border-radius: 20px;
 }
 
 .product-card-body {

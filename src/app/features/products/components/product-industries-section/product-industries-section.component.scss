@@ -51,10 +51,7 @@
 .product-industries-image {
   @include media-cover-block;
   object-position: center;
-  filter: grayscale(1);
-  transition:
-    transform 0.45s ease,
-    filter 0.45s ease;
+//   transition: transform 0.45s ease;
 }
 
 .product-industries-card-title {
@@ -73,10 +70,9 @@
   pointer-events: none;
 }
 
-.product-industries-card:hover .product-industries-image {
-  transform: scale(1.04);
-  filter: grayscale(0.35);
-}
+// .product-industries-card:hover .product-industries-image {
+//   transform: scale(1.04);
+// }
 
 @include below(991.98px) {
   .product-industries-title {

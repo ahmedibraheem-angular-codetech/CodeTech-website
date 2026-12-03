@@ -15,12 +15,15 @@ import {
 } from '@angular/core';
 import Swiper from 'swiper';
 import { Autoplay } from 'swiper/modules';
+import { AutoplayOptions } from 'swiper/types';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { DividerComponent } from '../divider/divider.component';
 import { ProjectCardComponent } from '../project-card/project-card.component';
 import { ProjectCardData } from '../project-card/project-card.model';
 import { CardSkeletonComponent } from '../skeleton/card-skeleton.component';
 import { SliderArrowsComponent } from '../slider-arrows/slider-arrows.component';
+
+const MAX_SLIDES_PER_VIEW = 2.5;
 
 @Component({
   selector: 'ct-projects-section',
@@ -48,30 +51,27 @@ export class ProjectsSectionComponent {
   readonly loading = input(false);
   readonly skeletonSlots = [1, 2, 3];
 
-  readonly canPrev = signal(true);
-  readonly canNext = signal(true);
+  readonly canPrev = signal(false);
+  readonly canNext = signal(false);
   readonly activeIndex = signal(0);
 
   constructor() {
     afterNextRender(() => {
-      this.mountSwiper();
-
       runInInjectionContext(this.injector, () => {
         effect(() => {
-          const dir = this.language.isRtl() ? 'rtl' : 'ltr';
-          untracked(() => this.applyDirection(dir));
-        });
-
-        effect(() => {
           const isLoading = this.loading();
-          this.projects();
+          const count = this.projects().length;
+          const dir = this.language.isRtl() ? 'rtl' : 'ltr';
+
           untracked(() => {
-            if (isLoading) {
-              this.destroySwiper();
+            this.destroySwiper();
+            if (isLoading || count === 0) {
               return;
             }
 
-            queueMicrotask(() => this.mountSwiper());
+            afterNextRender(() => this.mountSwiper(dir, count), {
+              injector: this.injector,
+            });
           });
         });
       });
@@ -88,97 +88,59 @@ export class ProjectsSectionComponent {
     this.swiper?.slideNext();
   }
 
-  private applyDirection(dir: 'rtl' | 'ltr'): void {
-    const swiper = this.swiper;
-    if (!swiper || swiper.destroyed) {
-      return;
-    }
-
-    swiper.changeLanguageDirection(dir);
-    swiper.update();
-    this.syncNavState();
-  }
-
-  private refreshSwiper(): void {
-    const swiper = this.swiper;
-    if (!swiper || swiper.destroyed) {
-      return;
-    }
-
-    queueMicrotask(() => {
-      swiper.update();
-      this.syncNavState();
-    });
-  }
-
   private destroySwiper(): void {
-    if (!this.swiper || this.swiper.destroyed) {
-      this.swiper = undefined;
-      return;
+    if (this.swiper && !this.swiper.destroyed) {
+      this.swiper.destroy(true, true);
     }
-
-    this.swiper.destroy(true, false);
     this.swiper = undefined;
   }
 
-  private mountSwiper(): void {
-    if (this.loading()) {
-      return;
-    }
-
+  private mountSwiper(dir: 'rtl' | 'ltr', count: number): void {
     const host = this.swiperRoot()?.nativeElement;
-    if (!host) {
+    if (!host || this.swiper) {
       return;
     }
 
-    if (this.swiper && !this.swiper.destroyed) {
-      this.refreshSwiper();
-      return;
-    }
-
-    const dir = this.language.isRtl() ? 'rtl' : 'ltr';
     host.setAttribute('dir', dir);
+    const loop = count >= Math.ceil(MAX_SLIDES_PER_VIEW * 2);
 
     this.swiper = new Swiper(host, {
       modules: [Autoplay],
-      slidesPerView: 2.5,
+      slidesPerView: MAX_SLIDES_PER_VIEW,
       spaceBetween: 20,
       slidesPerGroup: 1,
-      speed: 2000,
-      loop: true,
+      speed: 600,
+      loop,
       grabCursor: true,
       autoplay: {
         delay: 3500,
-        disableOnInteraction: true,
+        disableOnInteraction: false,
         pauseOnMouseEnter: true,
-      } as import('swiper/types').AutoplayOptions,
+      } as AutoplayOptions,
       breakpoints: {
         0: { slidesPerView: 1, spaceBetween: 12 },
         576: { slidesPerView: 1, spaceBetween: 16 },
         768: { slidesPerView: 2, spaceBetween: 16 },
-        992: { slidesPerView: 2.5, spaceBetween: 20 },
+        992: { slidesPerView: MAX_SLIDES_PER_VIEW, spaceBetween: 20 },
       },
       on: {
-        init: () => this.syncNavState(),
-        slideChange: () => this.syncNavState(),
-        resize: () => this.syncNavState(),
-        breakpoint: () => this.syncNavState(),
+        init: (swiper) => this.syncNavState(swiper),
+        slideChange: (swiper) => this.syncNavState(swiper),
+        resize: (swiper) => this.syncNavState(swiper),
+        breakpoint: (swiper) => this.syncNavState(swiper),
       },
     });
   }
 
-  private syncNavState(): void {
-    const swiper = this.swiper;
-    if (!swiper || swiper.destroyed) {
-      return;
-    }
-
+  private syncNavState(swiper: Swiper): void {
     this.activeIndex.set(swiper.realIndex);
-    this.canPrev.set(true);
-    this.canNext.set(true);
 
-    if (swiper.autoplay?.running && swiper.autoplay.paused) {
-      swiper.autoplay.resume();
+    if (swiper.params.loop) {
+      this.canPrev.set(true);
+      this.canNext.set(true);
+    } else {
+      this.canPrev.set(!swiper.isBeginning);
+      this.canNext.set(!swiper.isEnd);
     }
   }
 }

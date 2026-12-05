@@ -9,10 +9,7 @@
   margin-bottom: var(--space-lg);
 }
 
-.all-articles-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
+
 
 .all-articles-title {
   @include section-heading-title;

@@ -9,10 +9,7 @@
   @include stack-start;
 }
 
-.product-offer-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
+
 
 .product-offer-title {
   @include section-heading-title;

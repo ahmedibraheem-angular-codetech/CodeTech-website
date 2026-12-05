@@ -15,10 +15,6 @@
   margin-bottom: var(--space-lg);
 }
 
-.project-results-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
 
 .project-results-title {
   @include section-heading-title;

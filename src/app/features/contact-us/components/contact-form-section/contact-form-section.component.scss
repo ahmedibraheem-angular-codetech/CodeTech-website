@@ -193,15 +193,19 @@
 }
 
 .contact-select-arrow {
+  display: block;
   flex: none;
-  width: 1rem;
-  height: 1rem;
-  color: var(--color-text-tertiary);
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: var(--color-text-tertiary);
+  mask: url('/assets/icons/double-alt-arrow-left.svg') center / contain no-repeat;
+  -webkit-mask: url('/assets/icons/double-alt-arrow-left.svg') center / contain no-repeat;
+  transform: rotate(-90deg);
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .contact-select--open .contact-select-arrow {
-  transform: rotate(180deg);
+  transform: rotate(90deg);
 }
 
 .contact-services-panel {

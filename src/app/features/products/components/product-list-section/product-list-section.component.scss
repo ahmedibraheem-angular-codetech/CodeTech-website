@@ -10,10 +10,7 @@
   margin-bottom: var(--space-lg);
 }
 
-.product-list-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
+
 
 .product-list-title {
   @include section-heading-title;

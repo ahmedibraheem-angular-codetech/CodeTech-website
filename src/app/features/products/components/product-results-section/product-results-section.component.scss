@@ -21,10 +21,7 @@
   background-repeat: no-repeat;
 }
 
-.product-results-header ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
+
 
 .product-results-title {
   @include section-heading-title;

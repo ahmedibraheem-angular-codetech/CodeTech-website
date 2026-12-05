@@ -15,13 +15,9 @@ export class ProductChallengesSectionComponent {
   readonly title = input('');
   readonly items = input<ProductChallenge[]>([]);
 
-  /** Visual emphasis by position (first card dark, third brand) — UI only. */
+  /** Visual emphasis by position (sixth card brand) — UI only. */
   tone(index: number): 'dark' | 'brand' | 'light' {
-    if (index === 0) {
-      return 'dark';
-    }
-
-    return index === 2 ? 'brand' : 'light';
+    return index === 5 ? 'brand' : 'light';
   }
 
 }

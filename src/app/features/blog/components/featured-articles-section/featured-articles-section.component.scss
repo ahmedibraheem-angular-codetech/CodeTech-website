@@ -13,10 +13,7 @@
   min-width: 0;
 }
 
-.featured-articles-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
+
 
 .featured-articles-title {
   @include section-heading-title;

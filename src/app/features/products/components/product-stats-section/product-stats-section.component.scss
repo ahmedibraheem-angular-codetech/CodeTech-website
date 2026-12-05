@@ -9,10 +9,6 @@
   margin-bottom: var(--space-lg);
 }
 
-.product-stats-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
 
 .product-stats-title {
   @include section-heading-title;

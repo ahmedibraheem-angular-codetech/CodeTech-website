@@ -9,10 +9,7 @@
   margin-bottom: var(--space-lg);
 }
 
-.project-stats-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
+
 
 .project-stats-title {
   @include section-heading-title;

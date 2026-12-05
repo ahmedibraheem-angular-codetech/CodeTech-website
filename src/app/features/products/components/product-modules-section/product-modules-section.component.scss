@@ -18,10 +18,7 @@
   min-width: 0;
 }
 
-.product-modules-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
+
 
 .product-modules-title {
   @include section-heading-title;

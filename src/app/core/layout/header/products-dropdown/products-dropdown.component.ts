@@ -27,10 +27,10 @@ export class ProductsDropdownComponent {
   readonly items = input<LayoutProductItem[]>([]);
   readonly closed = output<void>();
 
-  /** Always an array for @for — never a signal/object. */
+  /** First 6 products only — dropdown shows a maximum of 6. */
   readonly list = computed(() => {
     const value = this.items();
-    return Array.isArray(value) ? value : [];
+    return Array.isArray(value) ? value.slice(0, 6) : [];
   });
 
   viewProduct(product: LayoutProductItem): void {

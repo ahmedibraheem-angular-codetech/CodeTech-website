@@ -17,10 +17,7 @@
   @include stack-start;
 }
 
-.project-interfaces-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
+
 
 .project-interfaces-title {
   @include section-heading-title;

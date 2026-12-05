@@ -10,10 +10,6 @@
   animation: project-featured-fade-up 0.7s ease both;
 }
 
-.project-featured-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
 
 .project-featured-title {
   @include section-heading-title;

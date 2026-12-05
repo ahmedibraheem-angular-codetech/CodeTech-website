@@ -13,10 +13,6 @@
   margin-bottom: var(--space-section-heading-content);
 }
 
-.product-features-intro ::ng-deep .ct-divider {
-  flex-direction: row-reverse;
-  width: auto;
-}
 
 .product-features-title {
   @include section-heading-title;

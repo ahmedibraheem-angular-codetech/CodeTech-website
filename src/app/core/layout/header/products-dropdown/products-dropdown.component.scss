@@ -79,6 +79,7 @@
 }
 
 .product-desc {
+  @include line-clamp(2);
   margin: 0;
   font-size: var(--font-tiny);
   font-weight: 400;

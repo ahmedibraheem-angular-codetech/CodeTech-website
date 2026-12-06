@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.products-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+}
+
+.products-empty {
+  min-height: 50vh;
+}
+
+:host ::ng-deep .products-stack .product-list,
+:host ::ng-deep .products-stack .industries-section,
+:host ::ng-deep .products-stack .faq-section {
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-block: 0;
+}

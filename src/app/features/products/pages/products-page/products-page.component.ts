@@ -27,6 +27,7 @@ import { ProductsService } from '../../services/products.service';
     TranslatePipe,
   ],
   templateUrl: './products-page.component.html',
+  styleUrl: './products-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductsPageComponent {

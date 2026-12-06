@@ -19,44 +19,45 @@
 } @else if (status() === 'error') {
   <ct-page-error-state (retry)="retry()" />
 } @else if (page(); as products) {
-  @if (products.sections.products_visible && products.products.length) {
-    <ct-product-list-section
-      [label]="'products.list.label' | translate"
-      [title]="'products.list.title' | translate"
-      [exploreLabel]="'products.list.explore' | translate"
-      [products]="products.products"
-    />
-  } @else {
-    <section id="product-list" class="container py-5 d-flex align-items-center justify-content-center" style="min-height: 50vh">
-      <p class="m-0 text-center text-secondary">{{ 'products.list.empty' | translate }}</p>
-    </section>
-  }
+  <div class="products-stack">
+    @if (products.sections.products_visible && products.products.length) {
+      <ct-product-list-section
+        [label]="'products.list.label' | translate"
+        [title]="'products.list.title' | translate"
+        [exploreLabel]="'products.list.explore' | translate"
+        [products]="products.products"
+      />
+    } @else {
+      <section id="product-list" class="products-empty container d-flex align-items-center justify-content-center">
+        <p class="m-0 text-center text-secondary">{{ 'products.list.empty' | translate }}</p>
+      </section>
+    }
 
+    @if (products.sections.why_visible && products.features.length) {
+      <ct-product-reasons-section
+        [label]="'products.why.label' | translate"
+        [title]="'products.why.title' | translate"
+        [items]="products.features"
+      />
+    }
 
-  @if (products.sections.why_visible && products.features.length) {
-    <ct-product-reasons-section
-      [label]="'products.why.label' | translate"
-      [title]="'products.why.title' | translate"
-      [items]="products.features"
-    />
-  }
+    @if (products.sections.sectors_visible && products.sectors.length) {
+      <ct-industries-section
+        [label]="'products.sectors.label' | translate"
+        [title]="'products.sectors.title' | translate"
+        [items]="products.sectors"
+      />
+    }
 
-  @if (products.sections.sectors_visible && products.sectors.length) {
-    <ct-industries-section
-      [label]="'products.sectors.label' | translate"
-      [title]="'products.sectors.title' | translate"
-      [items]="products.sectors"
-    />
-  }
-
-  @if (products.faqs.length) {
-    <ct-faq-section
-      [label]="'products.faq.label' | translate"
-      [title]="'products.faq.title' | translate"
-      [items]="products.faqs"
-      [linkLabel]="'common.viewAllFaq' | translate"
-      linkRoute="/faq"
-      [value]="products.faqs[0]?.id ?? null"
-    />
-  }
+    @if (products.faqs.length) {
+      <ct-faq-section
+        [label]="'products.faq.label' | translate"
+        [title]="'products.faq.title' | translate"
+        [items]="products.faqs"
+        [linkLabel]="'common.viewAllFaq' | translate"
+        linkRoute="/faq"
+        [value]="products.faqs[0]?.id ?? null"
+      />
+    }
+  </div>
 }

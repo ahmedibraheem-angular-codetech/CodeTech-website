@@ -20,3 +20,8 @@
   padding-bottom: 0;
   padding-block: 0;
 }
+
+:host ::ng-deep .products-stack .product-list{
+  margin-top: var(--space-section);
+
+}

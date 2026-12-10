@@ -20,6 +20,8 @@ import { DividerComponent } from '../../../../shared/components/divider/divider.
 import { SliderArrowsComponent } from '../../../../shared/components/slider-arrows/slider-arrows.component';
 import { ProjectChallenge } from '../../models/projects-api.model';
 
+const MAX_SLIDES_PER_VIEW = 3.15;
+
 @Component({
   selector: 'ct-project-challenges-section',
   standalone: true,
@@ -40,7 +42,7 @@ export class ProjectChallengesSectionComponent {
   readonly title = input('');
   readonly items = input.required<ProjectChallenge[]>();
 
-  readonly canPrev = signal(true);
+  readonly canPrev = signal(false);
   readonly canNext = signal(true);
 
   constructor() {
@@ -55,14 +57,11 @@ export class ProjectChallengesSectionComponent {
 
         effect(() => {
           this.items();
-          untracked(() => this.refreshSwiper());
+          untracked(() => this.remountSwiper());
         });
       });
 
-      this.destroyRef.onDestroy(() => {
-        this.swiper?.destroy(true, true);
-        this.swiper = undefined;
-      });
+      this.destroyRef.onDestroy(() => this.destroySwiper());
     });
   }
 
@@ -74,6 +73,10 @@ export class ProjectChallengesSectionComponent {
     this.swiper?.slideNext();
   }
 
+  private canUseLoop(slideCount: number): boolean {
+    return slideCount >= Math.ceil(MAX_SLIDES_PER_VIEW * 2);
+  }
+
   private applyDirection(dir: 'rtl' | 'ltr'): void {
     const swiper = this.swiper;
     if (!swiper || swiper.destroyed) {
@@ -83,18 +86,16 @@ export class ProjectChallengesSectionComponent {
     swiper.changeLanguageDirection(dir);
     swiper.update();
     this.syncNavState();
+    this.resumeAutoplay();
   }
 
-  private refreshSwiper(): void {
-    const swiper = this.swiper;
-    if (!swiper || swiper.destroyed) {
-      return;
-    }
+  private remountSwiper(): void {
+    queueMicrotask(() => this.mountSwiper());
+  }
 
-    queueMicrotask(() => {
-      swiper.update();
-      this.syncNavState();
-    });
+  private destroySwiper(): void {
+    this.swiper?.destroy(true, true);
+    this.swiper = undefined;
   }
 
   private mountSwiper(): void {
@@ -103,16 +104,19 @@ export class ProjectChallengesSectionComponent {
       return;
     }
 
+    this.destroySwiper();
+
     const dir = this.language.isRtl() ? 'rtl' : 'ltr';
+    const loop = this.canUseLoop(this.items().length);
     host.setAttribute('dir', dir);
 
     this.swiper = new Swiper(host, {
       modules: [Autoplay],
-      slidesPerView: 3.15,
+      slidesPerView: MAX_SLIDES_PER_VIEW,
       slidesPerGroup: 1,
       spaceBetween: 16,
       speed: 800,
-      loop: true,
+      loop,
       grabCursor: true,
       autoplay: {
         delay: 4000,
@@ -123,7 +127,7 @@ export class ProjectChallengesSectionComponent {
         0: { slidesPerView: 1.15, spaceBetween: 12 },
         576: { slidesPerView: 1.5, spaceBetween: 16 },
         768: { slidesPerView: 2.15, spaceBetween: 16 },
-        1200: { slidesPerView: 3.15, spaceBetween: 16 },
+        1200: { slidesPerView: MAX_SLIDES_PER_VIEW, spaceBetween: 16 },
       },
       on: {
         init: () => this.syncNavState(),
@@ -140,8 +144,22 @@ export class ProjectChallengesSectionComponent {
       return;
     }
 
-    this.canPrev.set(true);
-    this.canNext.set(true);
+    if (swiper.params.loop) {
+      this.canPrev.set(true);
+      this.canNext.set(true);
+    } else {
+      this.canPrev.set(!swiper.isBeginning);
+      this.canNext.set(!swiper.isEnd);
+    }
+
+    this.resumeAutoplay();
+  }
+
+  private resumeAutoplay(): void {
+    const swiper = this.swiper;
+    if (!swiper || swiper.destroyed) {
+      return;
+    }
 
     if (swiper.autoplay?.running && swiper.autoplay.paused) {
       swiper.autoplay.resume();

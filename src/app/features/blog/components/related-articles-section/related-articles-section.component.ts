@@ -30,6 +30,8 @@ import { CompactArticleCardComponent } from '../compact-article-card/compact-art
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RelatedArticlesSectionComponent {
+  private static readonly maxSlidesPerView = 3;
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
   private readonly language = inject(LanguageService);
@@ -61,8 +63,7 @@ export class RelatedArticlesSectionComponent {
       });
 
       this.destroyRef.onDestroy(() => {
-        this.swiper?.destroy(true, true);
-        this.swiper = undefined;
+        this.destroySwiper();
       });
     });
   }
@@ -83,21 +84,24 @@ export class RelatedArticlesSectionComponent {
 
     swiper.changeLanguageDirection(dir);
     swiper.update();
-
-    if (swiper.autoplay?.running && swiper.autoplay.paused) {
-      swiper.autoplay.resume();
-    }
+    this.syncNavState();
   }
 
   private refreshSwiper(): void {
-    const swiper = this.swiper;
-    if (!swiper || swiper.destroyed) {
-      return;
-    }
-
     queueMicrotask(() => {
-      swiper.update();
+      this.destroySwiper();
+      this.mountSwiper();
     });
+  }
+
+  private destroySwiper(): void {
+    this.swiper?.destroy(true, true);
+    this.swiper = undefined;
+  }
+
+  private canLoop(slideCount: number): boolean {
+    // Swiper loop needs at least twice the largest slidesPerView.
+    return slideCount >= RelatedArticlesSectionComponent.maxSlidesPerView * 2;
   }
 
   private mountSwiper(): void {
@@ -109,24 +113,63 @@ export class RelatedArticlesSectionComponent {
     const dir = this.language.isRtl() ? 'rtl' : 'ltr';
     host.setAttribute('dir', dir);
 
+    const slideCount = this.articles().length;
+    const enableLoop = this.canLoop(slideCount);
+
     this.swiper = new Swiper(host, {
       modules: [Autoplay],
-      slidesPerView: 3,
+      slidesPerView: RelatedArticlesSectionComponent.maxSlidesPerView,
       slidesPerGroup: 1,
       spaceBetween: 16,
       speed: 600,
-      loop: true,
+      loop: enableLoop,
+      rewind: !enableLoop && slideCount > 1,
       grabCursor: true,
-      autoplay: {
-        delay: 5000,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true,
-      } as import('swiper/types').AutoplayOptions,
+      autoplay:
+        slideCount > 1
+          ? ({
+              delay: 5000,
+              disableOnInteraction: false,
+              pauseOnMouseEnter: true,
+            } as import('swiper/types').AutoplayOptions)
+          : false,
       breakpoints: {
         0: { slidesPerView: 1, spaceBetween: 16 },
         768: { slidesPerView: 2, spaceBetween: 16 },
-        1200: { slidesPerView: 3, spaceBetween: 16 },
+        1200: { slidesPerView: RelatedArticlesSectionComponent.maxSlidesPerView, spaceBetween: 16 },
+      },
+      on: {
+        init: () => this.syncNavState(),
+        slideChange: () => this.syncNavState(),
+        resize: () => this.syncNavState(),
+        breakpoint: () => this.syncNavState(),
       },
     });
+  }
+
+  private syncNavState(): void {
+    const swiper = this.swiper;
+    if (!swiper || swiper.destroyed) {
+      return;
+    }
+
+    const slideCount = this.articles().length;
+    const slidesPerView =
+      typeof swiper.params.slidesPerView === 'number' ? swiper.params.slidesPerView : 1;
+
+    if (slideCount <= slidesPerView) {
+      this.canPrev.set(false);
+      this.canNext.set(false);
+    } else if (swiper.params.loop || swiper.params.rewind) {
+      this.canPrev.set(true);
+      this.canNext.set(true);
+    } else {
+      this.canPrev.set(!swiper.isBeginning);
+      this.canNext.set(!swiper.isEnd);
+    }
+
+    if (swiper.autoplay?.running && swiper.autoplay.paused) {
+      swiper.autoplay.resume();
+    }
   }
 }

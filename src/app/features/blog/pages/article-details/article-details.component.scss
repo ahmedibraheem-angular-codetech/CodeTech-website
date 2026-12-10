@@ -214,6 +214,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: end;
   margin: var(--space-lg) 0;
+  text-align: center;
   @include surface-panel;
 }
 
@@ -239,7 +240,7 @@
   justify-self: end;
 }
 
-.article-body blockquote p {
+.article-body blockquote > *:not(cite) {
   grid-column: 1 / -1;
   grid-row: 2;
   margin: var(--space-md) 0;
@@ -254,6 +255,7 @@
   grid-column: 1;
   grid-row: 3;
   justify-self: start;
+  text-align: start;
   color: var(--color-text-tertiary);
   font-style: normal;
   @include body-small;

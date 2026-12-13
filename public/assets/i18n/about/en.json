@@ -104,9 +104,13 @@
       "label": "Our Services",
       "title": "What Do We Offer Our Clients?"
     },
+    "journey": {
+      "label": "Our Journey",
+      "title": "Working With CodeTech"
+    },
     "clients": {
       "label": "Our Success",
-      "title": "Our Clients"
+      "title": "Our Clients And Partners"
     },
     "founder": {
       "label": "The Founder",

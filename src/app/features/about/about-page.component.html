@@ -43,6 +43,12 @@
     [title]="'about.values.title' | translate"
   />
 
+  <ct-journey-section
+    [label]="'about.journey.label' | translate"
+    [title]="'about.journey.title' | translate"
+    [cards]="journeyCards"
+  />
+
   @if (about.partners.length) {
     <ct-clients-section
       [logos]="about.partners"

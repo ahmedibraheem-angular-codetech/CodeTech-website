@@ -13,7 +13,7 @@
                   <img
                     class="journey-card-image"
                     [src]="card.imageSrc"
-                    [alt]="(card.imageAlt ?? '') | translate"
+                    [alt]="translateKeys() ? ((card.imageAlt ?? '') | translate) : (card.imageAlt ?? '')"
                     loading="lazy"
                     decoding="async"
                   />
@@ -26,7 +26,7 @@
                     <img
                       class="journey-card-image"
                       [src]="card.imageSrc"
-                      [alt]="(card.imageAlt ?? '') | translate"
+                      [alt]="translateKeys() ? ((card.imageAlt ?? '') | translate) : (card.imageAlt ?? '')"
                       loading="lazy"
                       decoding="async"
                     />
@@ -36,10 +36,15 @@
                   </div>
 
                   <div class="journey-card-body">
-                    <h3 class="journey-card-title">{{ (card.title ?? '') | translate }}</h3>
-                    <p class="journey-card-description">
-                      {{ (card.description ?? '') | translate }}
-                    </p>
+                    @if (translateKeys()) {
+                      <h3 class="journey-card-title">{{ (card.title ?? '') | translate }}</h3>
+                      <p class="journey-card-description">
+                        {{ (card.description ?? '') | translate }}
+                      </p>
+                    } @else {
+                      <h3 class="journey-card-title">{{ card.title }}</h3>
+                      <p class="journey-card-description">{{ card.description }}</p>
+                    }
                   </div>
                 </article>
               }
@@ -51,10 +56,15 @@
                   }
 
                   <div class="journey-card-body">
-                    <h3 class="journey-card-title">{{ (card.title ?? '') | translate }}</h3>
-                    <p class="journey-card-description">
-                      {{ (card.description ?? '') | translate }}
-                    </p>
+                    @if (translateKeys()) {
+                      <h3 class="journey-card-title">{{ (card.title ?? '') | translate }}</h3>
+                      <p class="journey-card-description">
+                        {{ (card.description ?? '') | translate }}
+                      </p>
+                    } @else {
+                      <h3 class="journey-card-title">{{ card.title }}</h3>
+                      <p class="journey-card-description">{{ card.description }}</p>
+                    }
                   </div>
                 </article>
               }

@@ -15,6 +15,8 @@ export class JourneySectionComponent {
   readonly label = input('');
   readonly title = input('');
   readonly cards = input<JourneyCard[]>([]);
+  /** Static i18n content passes translation keys; API content is already localized. */
+  readonly translateKeys = input(true);
 
   /** Figma lays the cards out in two rows; the first half fills the top row. */
   readonly rows = computed(() => {

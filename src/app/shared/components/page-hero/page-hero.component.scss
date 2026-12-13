@@ -1,4 +1,8 @@
 @use '../../../../styles/abstracts/mixin' as *;
+
+:host {
+  display: block;
+}
 .page-hero {
   @include page-hero-shell;
 }

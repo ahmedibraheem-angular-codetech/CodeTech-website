@@ -9,6 +9,7 @@ import {
   Injector,
   input,
   runInInjectionContext,
+  signal,
   untracked,
   viewChild,
 } from '@angular/core';
@@ -47,6 +48,9 @@ export class ClientsSectionComponent {
   readonly label = input('');
   readonly title = input('');
 
+  readonly canPrev = signal(false);
+  readonly canNext = signal(false);
+
   constructor() {
     afterNextRender(() => {
       this.mountSwiper();
@@ -56,21 +60,33 @@ export class ClientsSectionComponent {
           const dir = this.language.isRtl() ? 'rtl' : 'ltr';
           untracked(() => this.applyDirection(dir));
         });
+
+        effect(() => {
+          this.logos();
+          untracked(() => this.refreshSwiper());
+        });
       });
 
       this.destroyRef.onDestroy(() => {
         this.clearResumeTimer();
-        this.swiper?.destroy(true, true);
-        this.swiper = undefined;
+        this.destroySwiper();
       });
     });
   }
 
   prev(): void {
+    if (!this.canPrev()) {
+      return;
+    }
+
     this.step(-1);
   }
 
   next(): void {
+    if (!this.canNext()) {
+      return;
+    }
+
     this.step(1);
   }
 
@@ -82,6 +98,28 @@ export class ClientsSectionComponent {
 
     swiper.changeLanguageDirection(dir);
     swiper.update();
+    this.syncNavState();
+  }
+
+  private refreshSwiper(): void {
+    const swiper = this.swiper;
+    if (!swiper || swiper.destroyed) {
+      return;
+    }
+
+    queueMicrotask(() => {
+      if (!this.swiper || this.swiper.destroyed) {
+        return;
+      }
+
+      this.swiper.update();
+      this.syncNavState();
+    });
+  }
+
+  private destroySwiper(): void {
+    this.swiper?.destroy(true, true);
+    this.swiper = undefined;
   }
 
   private mountSwiper(): void {
@@ -107,14 +145,54 @@ export class ClientsSectionComponent {
         992: { slidesPerView: 5, spaceBetween: 30 },
       },
       on: {
+        init: () => this.syncNavState(),
+        slideChange: () => this.syncNavState(),
+        resize: () => this.syncNavState(),
+        breakpoint: () => this.syncNavState(),
         transitionEnd: () => this.onTransitionEnd(),
       },
     });
+
+    this.syncNavState();
+  }
+
+  private syncNavState(): void {
+    const swiper = this.swiper;
+    if (!swiper || swiper.destroyed) {
+      this.canPrev.set(false);
+      this.canNext.set(false);
+      return;
+    }
+
+    const canSlide = this.canSlide(swiper);
+    this.canPrev.set(canSlide);
+    this.canNext.set(canSlide);
+
+    if (!canSlide) {
+      this.clearResumeTimer();
+      this.manualPause = false;
+      swiper.autoplay?.stop();
+      return;
+    }
+
+    if (!this.manualPause && !swiper.autoplay?.running) {
+      swiper.params.speed = MARQUEE_SPEED;
+      swiper.autoplay?.start();
+    }
+  }
+
+  private canSlide(swiper: Swiper): boolean {
+    return swiper.slides.length > this.slidesPerView(swiper);
+  }
+
+  private slidesPerView(swiper: Swiper): number {
+    const value = swiper.params.slidesPerView;
+    return typeof value === 'number' ? value : 1;
   }
 
   private step(direction: 1 | -1): void {
     const swiper = this.swiper;
-    if (!swiper || swiper.destroyed) {
+    if (!swiper || swiper.destroyed || !this.canSlide(swiper)) {
       return;
     }
 

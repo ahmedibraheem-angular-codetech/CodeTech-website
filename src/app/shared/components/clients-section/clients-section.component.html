@@ -9,8 +9,8 @@
 
     <ct-slider-arrows
       class="clients-header-arrows"
-      [canPrev]="true"
-      [canNext]="true"
+      [canPrev]="canPrev()"
+      [canNext]="canNext()"
       (prev)="prev()"
       (next)="next()"
     />

@@ -1,4 +1,9 @@
 @use '../../../../styles/abstracts/mixin' as *;
+
+:host {
+  display: block;
+}
+
 .ct-footer {
   position: relative;
   overflow: hidden;

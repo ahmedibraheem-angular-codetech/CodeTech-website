@@ -5,7 +5,8 @@ import { RouterOutlet } from '@angular/router';
   selector: 'ct-root',
   standalone: true,
   imports: [RouterOutlet],
-  template: '<router-outlet />'
+  template: '<router-outlet />',
+  styles: [':host { display: block; }']
 })
 
 

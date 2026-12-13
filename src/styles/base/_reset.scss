@@ -1,6 +1,18 @@
 *, *::before, *::after { box-sizing: border-box; }
-html, body { min-height: 100%; scroll-behavior: smooth; scroll-padding-top: 90px; }
+html, body {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
 body { margin: 0px; }
+
+ct-root,
+ct-main-layout,
+ct-hero-section,
+ct-page-hero,
+ct-footer {
+  display: block;
+}
 
 html {
   scrollbar-width: thin;
@@ -21,6 +33,7 @@ html::-webkit-scrollbar-thumb {
   border-radius: 999px;
 }
 img, picture, video, canvas, svg { display: block; max-width: 100%; }
+canvas { max-height: 100%; }
 button, input, textarea, select { color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
